@@ -1224,33 +1224,33 @@ tbody tr.expanded { background: var(--purple-50); }
           <div class="form-error" id="errDate"></div>
         </div>
         <div class="form-group">
-          <label class="form-label">HN <span class="req">*</span></label>
+          <label class="form-label">HN</label>
           <input type="text" class="form-input" id="fHN" placeholder="เช่น 1492621">
           <div class="form-error" id="errHN"></div>
         </div>
         <div class="form-group">
-          <label class="form-label">Ward <span class="req">*</span></label>
+          <label class="form-label">Ward</label>
           <select class="form-select" id="fWard"></select>
         </div>
         <div class="form-group">
-          <label class="form-label">ลักษณะความคลาดเคลื่อน <span class="req">*</span></label>
+          <label class="form-label">ลักษณะความคลาดเคลื่อน</label>
           <select class="form-select" id="fErrorType"></select>
         </div>
         <div class="form-group">
-          <label class="form-label">จากใบสั่งยา <span class="req">*</span></label>
+          <label class="form-label">จากใบสั่งยา</label>
           <input type="text" class="form-input" id="fFromOrder" list="drugList" placeholder="ชื่อยาที่สั่ง">
           <datalist id="drugList"></datalist>
         </div>
         <div class="form-group">
-          <label class="form-label">จ่ายเป็น <span class="req">*</span></label>
+          <label class="form-label">จ่ายเป็น</label>
           <input type="text" class="form-input" id="fDispensedAs" list="drugList" placeholder="ชื่อยาที่จ่าย">
         </div>
         <div class="form-group">
-          <label class="form-label">ขั้นตอนที่พบ Error <span class="req">*</span></label>
+          <label class="form-label">ขั้นตอนที่พบ Error</label>
           <select class="form-select" id="fStep"></select>
         </div>
         <div class="form-group">
-          <label class="form-label">ระดับความรุนแรง <span class="req">*</span></label>
+          <label class="form-label">ระดับความรุนแรง</label>
           <select class="form-select" id="fSeverity"></select>
         </div>
         <div class="form-group span-2">
@@ -1863,22 +1863,17 @@ function validateForm(d) {
   let ok = true;
   ['errDate','errHN'].forEach(eid => $('#'+eid).textContent = '');
   if (!d.date) { $('#errDate').textContent = 'กรุณาเลือกวันที่'; ok = false; }
-  if (!d.hn) { $('#errHN').textContent = 'กรุณากรอก HN'; ok = false; }
-  if (!d.ward) { ok = false; showToast('error','กรุณาเลือก Ward'); }
-  if (!d.errorType) { ok = false; showToast('error','กรุณาเลือกลักษณะความคลาดเคลื่อน'); }
-  if (!d.fromOrder || !d.dispensedAs) { ok = false; showToast('error','กรุณากรอกข้อมูลใบสั่งยาและที่จ่ายจริง'); }
-  if (!d.errorStep) { ok = false; showToast('error','กรุณาเลือกขั้นตอนที่พบ Error'); }
-  if (!d.severity) { ok = false; showToast('error','กรุณาเลือกระดับความรุนแรง'); }
   return ok;
 }
 function checkDuplicate(d) {
+  if (!d.date && !d.hn) return null;
   return records.find(r =>
     r.id !== state.editingId &&
-    r.date === d.date &&
-    r.hn === d.hn &&
-    r.ward === d.ward &&
-    r.fromOrder === d.fromOrder &&
-    r.dispensedAs === d.dispensedAs
+    d.date && r.date === d.date &&
+    d.hn && r.hn === d.hn &&
+    d.ward && r.ward === d.ward &&
+    d.fromOrder && r.fromOrder === d.fromOrder &&
+    d.dispensedAs && r.dispensedAs === d.dispensedAs
   );
 }
 function saveRecord() {
